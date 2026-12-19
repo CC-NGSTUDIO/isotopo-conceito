@@ -7,6 +7,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => 1 - Math.pow(1 - k, 3);
 const ZAP = "5511925175306";
+const escala = () => document.documentElement.style.setProperty("--k", Math.max(.72, Math.min(1, innerWidth / 1736, innerHeight / 877)).toFixed(3));
+addEventListener("resize", escala); // 1ª conta fica no <head> do index.html, antes de pintar (evita pulo de layout)
 
 /* ───── Gaveta do celular ───── */
 const botaoMenu = $(".barra-cel button"), gaveta = $("#gaveta");
@@ -116,6 +118,25 @@ function ligarIsotopos() { if (!laco && rodando()) laco = requestAnimationFrame(
 new IntersectionObserver((e) => { palcoNaTela = e[0].isIntersecting; ligarIsotopos(); }).observe(palco);
 document.addEventListener("visibilitychange", ligarIsotopos);
 if (mouse && !reduzido) palco.addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+/* Partículas no resto do site: só nas laterais (não cobrem texto), animadas por CSS */
+{
+  let sem = 7; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647);
+  const tipos = ["verde", "chip", "verde", "tref", "verde", "chip"];
+  for (const s of $$("main > section:not(.palco), .rodape")) {
+    const n = celular ? 4 : Math.min(10, Math.max(6, Math.round(s.offsetHeight / 160)));
+    const caixa = document.createElement("div");
+    caixa.className = "isotopos isotopos--secao"; caixa.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < n; i++) {
+      const lado = (i % 2 ? 100 : 0) + (i % 2 ? -1 : 1) * (celular ? -2 + rnd() * 5 : 0.5 + rnd() * 6); // nas margens, para ficar fora do texto
+      const t = Math.round((celular ? 10 : 14) + rnd() * (celular ? 18 : 34)), el = document.createElement("i");
+      el.className = "iso iso--" + tipos[(i + s.className.length) % tipos.length];
+      el.style.cssText = `--x:${lado.toFixed(1)}%;--y:${(4 + ((i + rnd()) / n) * 88).toFixed(1)}%;--t:${t}px;--dur:${(4 + rnd() * 4).toFixed(1)}s;--atr:-${(rnd() * 6).toFixed(1)}s;--ax:${Math.round(rnd() * 40 - 20)}px;--ay:${Math.round(rnd() * 50 - 25)}px;--rot:${Math.round(rnd() * 140 - 70)}deg`;
+      caixa.append(el);
+    }
+    s.prepend(caixa);
+  }
+}
 
 /* Cartão "Sobre nós": troca de foto a cada 3,2 s, só com o hero na tela e sem movimento reduzido */
 const fotos = $$(".sobre-fotos figure"), contaSobre = $(".sobre-conta b");
@@ -268,7 +289,8 @@ const CLIMAS = {
   doce: ["#FFF4E8", "#B83A5E", "#FFB648", "#4A2340"],
 };
 const reator = $(".reator-controles"), quadro = $(".quadro");
-const claro = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
+// luminância WCAG: acima de 0,179 o texto escuro contrasta mais que o claro (o verde #18D40D caía no claro com 1,8:1)
+const claro = (hex) => { const n = parseInt(hex.slice(1), 16), c = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * c(n >> 16) + .7152 * c((n >> 8) & 255) + .0722 * c(n & 255) > .179; };
 function reagir() {
   const f = reator.elements, nome = f.nome.value.trim() || "Sua marca", cores = CLIMAS[f.clima.value];
   ["--q-fundo", "--q-cor", "--q-acento", "--q-tinta"].forEach((v, i) => quadro.style.setProperty(v, cores[i]));
