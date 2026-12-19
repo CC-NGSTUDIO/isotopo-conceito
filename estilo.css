@@ -293,8 +293,10 @@ main > section:not(.palco), .rodape { position: relative; isolation: isolate; }
 .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: 110px var(--m); background: var(--rosa); }
 .lab-robo { position: relative; align-self: stretch; display: grid; place-items: end center; min-height: 480px; border-radius: 36px; background: var(--capsula); overflow: hidden; box-shadow: inset 0 0 0 1px rgb(123 21 52 / .14); }
 .lab-robo::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 39px, rgb(123 21 52 / .08) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, rgb(123 21 52 / .08) 39px 40px); }
-.lab-fig { position: relative; width: min(100%, 640px); }
-.lab-fig img { width: 100%; }
+/* robô inteiro (recorte sem fundo) em pé na caixa; o topo fica livre para a etiqueta não cobrir o capacete */
+.lab-robo { container-type: inline-size; }
+.lab-fig { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: min(calc(100% - 64px), 140cqw); aspect-ratio: 1000 / 1519; }
+.lab-fig img { width: 100%; height: 100%; filter: drop-shadow(0 24px 30px rgb(74 11 31 / .25)); }
 .atomo { position: absolute; z-index: 2; width: 44%; left: 24%; top: 38%; overflow: visible; }
 .nucleo { fill: var(--verde); filter: drop-shadow(0 0 6px var(--verde)); }
 .orbitas ellipse { fill: none; stroke: var(--verde); stroke-width: 2.2; filter: drop-shadow(0 0 3px rgb(24 212 13 / .8)); animation: orbita-entra .6s var(--ease) both; }
