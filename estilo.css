@@ -80,7 +80,7 @@ section[id] { scroll-margin-top: 90px; }
 .btn-verde:hover .seta { transform: rotate(-35deg); }
 .btn-verde--barra { height: 44px; padding: 0 20px; font-size: 13px; }
 
-/* Barra do topo: marca solta à esquerda, âncoras numa pílula, rosto à direita (celular: 2 quadrados, como no inspora) */
+/* Barra do topo: marca solta à esquerda, âncoras numa pílula, rosto à direita (celular: só a marca, como na Melitta) */
 .barra { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; transition: background-color .3s, box-shadow .3s; align-items: center; justify-content: space-between; gap: 16px; padding: max(14px, env(safe-area-inset-top)) var(--m) 14px; pointer-events: none; }
 .barra > * { pointer-events: auto; }
 .marca { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--vinho); transition: color .4s; }
@@ -90,7 +90,6 @@ section[id] { scroll-margin-top: 90px; }
 .barra-nav { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgb(255 240 245 / .82); box-shadow: inset 0 0 0 1px rgb(123 21 52 / .16), 0 10px 30px -20px rgb(74 11 31 / .6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .barra-nav a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--vinho); transition: background-color .2s, color .2s; }
 .barra-nav a:hover { background: var(--verde); color: var(--tinta); }
-.barra-cel { display: none; gap: 10px; }
 /* ao rolar: cápsula arredondada flutuando atrás do menu, no lugar da faixa reta de ponta a ponta */
 .barra::before { content: ""; position: absolute; z-index: -1; inset: 7px max(8px, calc(var(--m) - 10px)); border-radius: 999px; background: rgb(255 240 245 / .86); box-shadow: inset 0 0 0 1px rgb(123 21 52 / .12), 0 18px 34px -24px rgb(74 11 31 / .7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: translateY(-6px) scale(.98); transition: opacity .3s, transform .4s var(--ease); pointer-events: none; }
 body.com-fundo .barra::before { opacity: 1; transform: none; }
@@ -98,12 +97,6 @@ body.com-fundo[data-tema="escuro"] .barra::before { background: rgb(26 7 16 / .8
 body[data-tema="escuro"] .marca { color: var(--rosa); }
 body[data-tema="escuro"] .barra .btn-ava { background: var(--verde); color: var(--tinta); }
 
-.gaveta { position: fixed; z-index: 39; inset: 0; overscroll-behavior: contain; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; padding: 100px var(--m) 32px; background: var(--vinho); color: var(--rosa); }
-.gaveta:not([hidden]) { animation: gaveta .5s var(--ease); }
-@keyframes gaveta { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-.gaveta nav { display: grid; }
-.gaveta a { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgb(253 196 218 / .25); text-decoration: none; font: 800 clamp(30px, 9vw, 44px)/1.05 var(--display); font-stretch: 112%; }
-.gaveta a span { font: 600 13px/1 var(--texto); color: var(--verde); }
 
 /* ───── Palco ───── */
 .palco { position: relative; height: 560vh; }
@@ -471,8 +464,6 @@ details[open] .servico-corpo, .perguntas details[open] p { animation: abre .5s v
 .perguntas details p { max-width: 60ch; padding: 0 40px 22px 0; color: var(--suave); }
 .perguntas a { font-weight: 600; }
 
-.gaveta-pe { display: grid; gap: 14px; justify-items: start; }
-.gaveta-pe p { font-size: 14px; opacity: .8; }
 
 /* ───── Celular ───── */
 @media (max-width: 1100px) {
@@ -485,11 +476,11 @@ details[open] .servico-corpo, .perguntas details[open] p { animation: abre .5s v
   body { font-size: 16px; }
   .barra { padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
   .barra .btn-ava--barra { display: none; }
-  .barra-cel { display: flex; }
   .hero-texto { top: 84px; left: 16px; right: 16px; width: auto; translate: none; gap: 12px; justify-items: start; text-align: left; }
   .hero-texto h1 { font-size: clamp(38px, 13vw, 54px); }
   .hero-sub { max-width: 24ch; font-size: 15px; }
-  .hero-texto .btn-ava { height: 54px; }
+  .hero-texto .btn-ava { height: 44px; padding: 0 54px 0 20px; font-size: 14px; }
+  .hero-texto .btn-ava .btn-rosto { width: 34px; height: 34px; left: calc(100% - 23px); }
   .q-post .q-nome { font-size: 22px; } /* 30px quebrava "Mutante" em "Mutant / e" no cartão de ~150px */
   .robo-hero { left: auto; right: -10vw; translate: none; height: 56svh; }
   .qr, .sobre-card, .social, .tags { display: none; }

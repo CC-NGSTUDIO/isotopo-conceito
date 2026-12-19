@@ -10,19 +10,6 @@ const ZAP = "5511925175306";
 const escala = () => document.documentElement.style.setProperty("--k", Math.max(.72, Math.min(1, innerWidth / 1736, innerHeight / 877)).toFixed(3));
 addEventListener("resize", escala); // 1ª conta fica no <head> do index.html, antes de pintar (evita pulo de layout)
 
-/* ───── Gaveta do celular ───── */
-const botaoMenu = $(".barra-cel button"), gaveta = $("#gaveta");
-const abrirMenu = (abrir) => {
-  gaveta.hidden = !abrir; botaoMenu.setAttribute("aria-expanded", abrir);
-  botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
-  $("use", botaoMenu).setAttribute("href", abrir ? "#i-x" : "#i-menu");
-  document.body.style.overflow = abrir ? "hidden" : "";
-  if (abrir) $("a", gaveta).focus();
-};
-botaoMenu.addEventListener("click", () => abrirMenu(gaveta.hidden));
-gaveta.addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !gaveta.hidden) { abrirMenu(false); botaoMenu.focus(); } });
-
 /* ───── Palco: o robô de braços cruzados vira vídeo e acorda em 3 capítulos ───── */
 const palco = $("#topo"), tela = $(".palco-tela", palco), roboImg = $(".robo-hero img", palco);
 const TOTAL = 95, INICIO = 0.04, FADE = 0.05, FIM = 0.96;
